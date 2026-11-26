@@ -134,7 +134,7 @@ function w1l2(){
   /* the deep lagoon */
   B.stairs(79,4).ground(83,118,7).clear(87,2,114,6).clear(115,2,117,3).water(87,2,117,6).stairs(119,4,-1);
   B.sign(84,'Hold {down} to dive. There is a way under the wall.',7);
-  B.fill(100,4,101,9,HARD).coins(89,3,5).coins(96,2,9).coins(104,5,5).coinCol(110,2,3);
+  B.fill(100,4,101,12,HARD).coins(89,3,5).coins(96,2,9).coins(104,5,5).coinCol(110,2,3);
   B.enemy('jelly',93,3.4,{ry:1.2}).enemy('jelly',106,3,{ry:0.8,sp:1.4}).enemy('jelly',112,4.6,{ry:0.9,sp:0.8}).shard(117,2);
   B.checkpoint(124);
   B.row(128,1,'====').plat(133,2,3,'x',5,1.2).row(142,1,'======').coins(134,4,6).enemy('snapper',148,2,{rise:3.5});

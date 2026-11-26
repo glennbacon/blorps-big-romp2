@@ -38,7 +38,7 @@ On a phone held upright the game sits above a handheld-style control deck. In la
 
 - **Wall kick.** Push against a wall in mid-air and Blorp slides down it slowly. Jump, and he kicks off the other way. Two walls facing each other can be climbed.
 - **Ground pound.** Press down in the air. Blorp slams straight down: it flips a switch from above, shakes monsters off their feet, knocks whatever a block holds out of it, and, once he is big, smashes bricks beneath him one after another.
-- **Swimming.** In water each press of jump is a stroke upward. At the surface, jump leaps out. Holding down sinks faster. Monsters cannot be stomped under water.
+- **Swimming.** In water each press of jump is a stroke upward. At the surface, jump leaps right out, three or four tiles clear of the water, and a tap is enough. Holding down sinks faster. Monsters cannot be stomped under water.
 - **Pipes.** A pipe with a band of arrows goes somewhere. Stand on it and press down.
 
 **Power-ups**
@@ -121,6 +121,7 @@ node tools/check-levels.js              # every level and every shard; add --job
 node tools/check-levels.js 4-2          # one level
 node tools/check-levels.js --quick 4-2  # the way to the flag only, not the shards
 node tools/check-levels.js --map 4-2    # print a level as text
+node tools/check-moves.js               # what Blorp's moves can do, in numbers
 node tools/check-map.js                 # the world map: its route, walking, opening levels, controls
 node tools/check-map.js --map           # print the islands as text
 node tools/check-save.js                # saved progress, moon shards and Continue
@@ -128,6 +129,8 @@ node tools/check-audio.js               # every sound effect and every tune
 ```
 
 These need Node.js and nothing else. The level check loads the game code from `src/` with the 3D and page layers stubbed out, then has a search bot play each level with the real rules until it reaches the flag or beats the boss. Each level is played as small Blorp and as big Blorp, who must not get hurt, and the bot jumps 5% lower than a player can. The bot then goes after each of the three moon shards. It also reports common slips, such as a monster placed in mid-air, a pipe that leads nowhere, a roof low enough to hit when jumping for the flag, or a tree standing in front of the checkpoint flag. Run it after editing a level.
+
+The level check's bot will find a way where a person would not, so the moves check measures the moves by themselves: how high a jump goes, how far a leap out of water clears the surface, and that the places in the levels that lean on a move can be done with it plainly.
 
 The map check proves there is one marker per level, that the path moves one cell at a time, never climbs more than one step, never crosses or runs alongside itself and is never hidden by the ground, and then drives the real walking rules, the flow between map and levels, and the map's keys and touch pad. The save check starts the game the way a page load does, with a stand-in for the browser's storage, and checks what is saved at each point and what the title screen offers afterwards. The audio check calls every effect and plays every tune twice through against a strict stand-in for Web Audio.
 
@@ -215,7 +218,7 @@ Monster types and their options:
 | `clonk` | | Put it in the air; it drops to the floor below and climbs back |
 | `zappy` | `rx` | Hovers at its height and follows Blorp up to `rx` tiles either way |
 
-What Blorp can do, for judging a jump: about 4 tiles up from a standstill and 5 from a run; a gap of 4 tiles at a walk and 6 at a run, comfortably. A wall kick gains about 4 tiles a kick between walls 2 to 5 apart. A spring throws him about 8 tiles up. The fluff form's second jump adds about 3.5. In Lunar Palace gravity is 0.7 and everything goes further.
+What Blorp can do, for judging a jump: about 4 tiles up from a standstill and 5 from a run; a gap of 4 tiles at a walk and 6 at a run, comfortably. A wall kick gains about 4 tiles a kick between walls 2 to 5 apart. A leap out of water clears about 3.5 tiles above the surface, so a ledge up to 3 above it can be reached from the water, and a wall meant to be swum under must stand at least 5 above it. A spring throws him about 8 tiles up. The fluff form's second jump adds about 3.5. In Lunar Palace gravity is 0.7 and everything goes further.
 
 For poking at a running game, the browser console has a `__romp` object: `__romp.load(7)` jumps to a level (levels count from 0, so 7 is level 2-3), `__romp.tp(x, y)` moves Blorp, `__romp.form(3)` changes his form, and `__romp.quality(0..2)` sets the graphics. Adding `?q=2` to the address forces full graphics.
 
